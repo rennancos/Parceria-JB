@@ -1,4 +1,4 @@
-# Documentação — Parceria JB
+g# Documentação — Parceria JB
 
 Comece pelo [Guia de Manutenção](../docs/manutencao.md) para localizar contratos entre módulos, limitações atuais e testes necessários antes de alterar o código.
 

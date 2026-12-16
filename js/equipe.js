@@ -5,8 +5,6 @@
   const escapar = window.Portal.escaparHtml;
   const teamGrid = document.getElementById('team-grid');
   const teamCount = document.getElementById('team-count');
-  const teamFeatured = document.getElementById('team-featured');
-  const teamFeaturedGrid = document.getElementById('team-featured-grid');
 
   // Nomes vêm de planilha/RH: podem trazer acento, hífen ou "de/da/dos".
   // Pega a primeira e a última palavra "de verdade" para montar as iniciais.
@@ -74,27 +72,50 @@
     return card;
   }
 
-  // Um fragment por grade: N cards, um reflow.
-  function preencher(container, pessoas){
+  // Um fragment: N cards, um reflow.
+  if (teamGrid){
     const fragment = document.createDocumentFragment();
-    pessoas.forEach((pessoa) => fragment.appendChild(criarCard(pessoa)));
-    container.appendChild(fragment);
+    // Destaques sempre primeiro; o resto segue a ordem do cadastro.
+    [...equipe]
+      .sort((a, b) => Boolean(b.destaque) - Boolean(a.destaque))
+      .forEach((pessoa) => fragment.appendChild(criarCard(pessoa)));
+    teamGrid.appendChild(fragment);
   }
 
-  const destaques = equipe.filter((pessoa) => pessoa.destaque);
-  const demais = equipe.filter((pessoa) => !pessoa.destaque);
+  /* ---------- Filtro por torre (campo `area`) ---------- */
 
-  // Sem ninguém marcado, a faixa inteira (incluindo o título) fica fora da página.
-  if (teamFeatured && teamFeaturedGrid && destaques.length){
-    preencher(teamFeaturedGrid, destaques);
-    teamFeatured.hidden = false;
+  const teamFiltro = document.getElementById('team-filtro');
+
+  // '' mostra todas as torres.
+  function filtrar(torre){
+    let visiveis = 0;
+    [...teamGrid.children].forEach((card) => {
+      card.hidden = Boolean(torre) && card.dataset.area !== torre;
+      if (!card.hidden) visiveis++;
+    });
+
+    teamCount.textContent = `${torre ? `${torre}: ` : ''}${visiveis} ${visiveis === 1 ? 'pessoa' : 'pessoas'}`;
+    teamFiltro.querySelectorAll('button').forEach((botao) => {
+      botao.setAttribute('aria-pressed', String(botao.dataset.torre === torre));
+    });
   }
 
-  if (teamGrid) preencher(teamGrid, demais);
+  if (teamFiltro && teamGrid && teamCount){
+    const torres = [...new Set(equipe.map((p) => p.area).filter(Boolean))]
+      .sort((a, b) => a.localeCompare(b, 'pt-BR'));
 
-  // A contagem é da equipe toda: os destaques continuam sendo parte dela.
-  if (teamCount){
-    teamCount.textContent = `${equipe.length} ${equipe.length === 1 ? 'pessoa' : 'pessoas'}`;
+    teamFiltro.innerHTML = ['', ...torres].map((torre) => {
+      const total = torre ? equipe.filter((p) => p.area === torre).length : equipe.length;
+      return `<button type="button" data-torre="${escapar(torre)}">${escapar(torre || 'Todas')} <span>${total}</span></button>`;
+    }).join('');
+    teamFiltro.addEventListener('click', (evento) => {
+      const botao = evento.target.closest('button');
+      if (botao) filtrar(botao.dataset.torre);
+    });
+    filtrar('');
+
+    // A busca limpa o filtro antes de rolar até um card escondido por ele.
+    window.Portal.equipe.filtrar = filtrar;
   }
 
   /* ---------- Saída de emergência do mailto: ----------

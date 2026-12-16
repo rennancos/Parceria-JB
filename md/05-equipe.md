@@ -43,15 +43,13 @@ Rodar de novo é seguro: o script regera tudo a partir dos originais e não estr
 
 `iniciais()` ignora partículas (`de`, `da`, `do`, `das`, `dos`, `e`) e usa a primeira e a última palavra restantes: "Maria da Silva Souza" → **MS**.
 
-## Destaques
+## Uma equipe só
 
-O campo opcional `destaque` tira a pessoa da grade principal e a coloca na faixa "Idealizadores e desenvolvedores", no topo da seção. O texto do campo vira o rótulo colorido do card, então dá para variar por pessoa (`"Idealizador e desenvolvedor"`, `"Idealizadora e desenvolvedora"`, só `"Desenvolvedor"`…).
+Todos aparecem na mesma grade. Quem tem o campo opcional `destaque` vem sempre primeiro, inclusive dentro de uma torre filtrada, com borda e anel da foto em `--accent` (`.is-featured`) e o texto do campo como etiqueta acima do nome. Os demais seguem a ordem do array.
 
 ```js
 { nome: "...", cargo: "...", /* ... */ destaque: "Idealizador e desenvolvedor" }
 ```
-
-Os cards em destaque ganham `.is-featured` (borda e anel da foto em `--accent-1`). Não há número fixo de destaques: a grade se ajusta, e se ninguém tiver o campo a faixa inteira — incluindo o título — sai da página. O chip de contagem continua somando a equipe toda, destaques inclusos.
 
 ## Detalhes
 
@@ -59,6 +57,6 @@ Os cards em destaque ganham `.is-featured` (borda e anel da foto em `--accent-1`
 
 **Escape.** O array é editado à mão e entra via `innerHTML`, então `escapar()` trata `& < > " '` — um "&" num cargo não quebra o markup.
 
-**`area` ainda não filtra nada.** O campo é espelhado em `data-area` no card, pronto para uma busca ou filtro futuro, mas não há nenhum hoje.
+**`area` é a torre, e alimenta o filtro.** Os botões acima da grade saem dos valores de `area` no array, com a contagem de cada um; torre nova aparece sozinha. O chip de contagem acompanha a torre escolhida. Abrir uma pessoa pela busca limpa o filtro se ele a estiver escondendo.
 
 **A lista de áreas é fechada, e a grafia importa.** Hoje são oito: `Captação`, `Gestão`, `Grafismo`, `INEWS`, `Integração`, `IP`, `JCORP`, `MAM` — siglas em caixa alta, o resto capitulado. O chip do card aplica `text-transform: uppercase`, então uma grafia divergente **não aparece na tela**: some até o dia em que o filtro existir e agrupar "captação" e "CAPTAÇÃO" como duas áreas diferentes. Era o caso de 18 dos 36 registros antes da normalização. Ao acrescentar alguém, copie a grafia de um registro existente; ao criar uma área nova, acrescente-a a esta lista.

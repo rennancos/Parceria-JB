@@ -202,20 +202,12 @@
       <div class="team-header">
         <span class="team-tag">Nossa equipe</span>
         <h2 id="team-title">Parceria JB</h2>
-        <p>As pessoas por trás da operação.</p>
-        <span class="team-count" id="team-count"></span>
+        <p>Uma equipe única, em todas as torres.</p>
+        <span class="team-count" id="team-count" role="status"></span>
       </div>
 
-      <!-- Destaques: quem tem o campo `destaque` no array sobe para cá
-           e sai da grade principal. Gerado por js/equipe.js. -->
-      <div class="team-featured" id="team-featured" hidden>
-        <!-- O espaço até a grade é margem do .team-featured-title, no equipe.css.
-             Antes vinha de uma quebra manual escrita com tag de fechamento de
-             br, que o parser de HTML conta como uma segunda quebra: eram duas
-             linhas em branco onde se queria uma margem. -->
-        <p class="team-featured-title">Idealizadores e desenvolvedores</p>
-        <div class="team-featured-grid" id="team-featured-grid"></div>
-      </div>
+      <!-- Um botão por torre (campo `area`), gerado por js/equipe.js. -->
+      <div class="team-filtro" id="team-filtro" role="group" aria-label="Filtrar equipe por torre"></div>
 
       <!-- Os cards são gerados por js/equipe.js a partir do array `equipe`. -->
       <div class="team-grid" id="team-grid"></div>

@@ -14,7 +14,7 @@
     { nome: "Bruno Cabral", cargo: "Analista de Soluções de Midias III ", area: "Captação",   foto: "Fotos/EQUIPE/cabral.webp", email: "cabral.bruno@g.globo", perfil: "#" },
     { nome: "Washington Machado", cargo: "Analista de Soluções de Midias II", area: "Grafismo", foto: "Fotos/EQUIPE/washington machado.webp", email: "washington.machado@g.globo", perfil: "#" },
     { nome: "Rafaela Miranda", cargo: "Analista de Soluções de Midias I", area: "MAM",  foto: "Fotos/EQUIPE/rafaela.webp", email: "rafaela.miranda@g.globo", perfil: "#" },
-    { nome: "Jonatha Jorge", cargo: "Analista de Soluções de Midias I", area: "Grafismo",    foto: "Fotos/EQUIPE/jonatha jorge.webp", email: "jonatha.jorge@g.globo", perfil: "#" },
+    { nome: "Julia Alexandria", cargo: "Analista de Soluções de Midias I", area: "Captação",    foto: "Fotos/EQUIPE/julia alexandria.webp", email: "julia.alexandria@g.globo", perfil: "#" },
     { nome: "Agatha Ferreira", cargo: "Analista de Soluções de Midias II", area: "Captação",  foto: "Fotos/EQUIPE/agatha ferreira.webp", email: "agatha.ferreira@g.globo", perfil: "#" },
     { nome: "Andre Roman", cargo: "Analista de Soluções de Midias III", area: "MAM",   foto: "Fotos/EQUIPE/andre roman.webp", email: "andre.roman@g.globo", perfil: "#" },
     { nome: "Claudio Borges", cargo: "Especialista de Soluções de Midias III", area: "Captação",  foto: "Fotos/EQUIPE/claudio borges.webp", email: "claudio.borges@g.globo", perfil: "#" },
@@ -27,7 +27,7 @@
     { nome: "Pedro Santos", cargo: "Analista de Soluções de Midias III", area: "MAM",    foto: "Fotos/EQUIPE/pedro santos.webp", email: "pedro.santos@g.globo", perfil: "#" },
     { nome: "Paul Makito", cargo: "Analista de Soluções de Midias III", area: "MAM",   foto: "Fotos/EQUIPE/paul makito.webp", email: "paul.makito@g.globo", perfil: "#" },
     { nome: "Paulo Abel", cargo: "Analista de Soluções de Midias II", area: "Captação",  foto: "Fotos/EQUIPE/paulo abel.webp", email: "paulo.abel@g.globo", perfil: "#" },
-    { nome: "Murilo Santos", cargo: "Analista de Soluções de Midias I", area: "MAM",    foto: "Fotos/EQUIPE/murilo costa.webp", email: "murilo.santos.costa@g.globo", perfil: "#" },
+    /*{ nome: "Murilo Santos", cargo: "Analista de Soluções de Midias I", area: "MAM",    foto: "Fotos/EQUIPE/murilo costa.webp", email: "murilo.santos.costa@g.globo", perfil: "#" },*/
     { nome: "Tiago Lemos", cargo: "Analista de Soluções de Midias II", area: "MAM",        foto: "Fotos/EQUIPE/tiago lemos.webp", email: "tiago.lemos@g.globo", perfil: "#" },
     { nome: "Victor Rodrigues", cargo: "Analista de Soluções de Midias I", area: "INEWS",     foto: "Fotos/EQUIPE/victor rodrigues.webp", email: "victor.rodrigues_addigital@prestador.globo", perfil: "#" },
     { nome: "Rodrigo Pereira", cargo: "Analista de Soluções de Midias II", area: "INEWS",  foto: "Fotos/EQUIPE/rodrigo pereira.webp", email: "rodrigo.pereira@g.globo", perfil: "#" },

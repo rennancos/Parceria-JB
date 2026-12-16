@@ -194,6 +194,25 @@ test('portal no navegador real, com API simulada e dados descartáveis', { timeo
     assert.equal(await avaliar("document.querySelector('.link-list').textContent.includes('Documento revisado')"), false);
   });
 
+  await t.test('filtro por torre mostra todos da torre e a busca o limpa', async () => {
+    modo = 'normal'; await browser.navegar(origem);
+    const visiveis = "[...document.querySelectorAll('.team-card')].filter(c => c.offsetParent)";
+    const total = await avaliar('Portal.equipe.pessoas.length');
+    assert.equal(await avaliar(visiveis + '.length'), total);
+    assert.ok(await avaliar("[...document.querySelectorAll('.team-card')].slice(0, Portal.equipe.pessoas.filter(p => p.destaque).length).every(c => c.classList.contains('is-featured'))"));
+
+    await click('.team-filtro [data-torre="JCORP"]');
+    assert.equal(await avaliar(visiveis + '.length'), await avaliar("Portal.equipe.pessoas.filter(p => p.area === 'JCORP').length"));
+    assert.ok(await avaliar(visiveis + ".every(c => c.dataset.area === 'JCORP')"));
+
+    // Laura (MAM) está escondida; chegar nela pela busca desfaz o filtro.
+    await avaliar("window.abrirBusca(); document.querySelector('#busca-entrada').value = 'laura geraldo'; document.querySelector('#busca-entrada').dispatchEvent(new Event('input'));");
+    await esperar("document.querySelectorAll('.busca-item').length > 0");
+    await click('.busca-item');
+    assert.ok(await avaliar("!!document.getElementById('pessoa-laura-geraldo').offsetParent"));
+    assert.equal(await avaliar(visiveis + '.length'), total);
+  });
+
   await t.test('mailto sem cliente de e-mail avisa; com cliente assumindo, cala', async () => {
     const alvo = '.team-card a[href^="mailto:"]';
     modo = 'normal'; await browser.navegar(origem);

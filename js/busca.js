@@ -229,6 +229,7 @@
     const alvo = document.getElementById(id);
     if (!alvo) return;
 
+    if (alvo.hidden) window.Portal.equipe.filtrar('');
     alvo.scrollIntoView({ block: 'center' });
     alvo.classList.remove('is-encontrado');
     // Reflow forçado: sem ele, remover e readicionar a classe no mesmo quadro

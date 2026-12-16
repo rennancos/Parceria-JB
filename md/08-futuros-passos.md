@@ -113,11 +113,9 @@ Estar na rede interna é a proteção principal, mas duas coisas continuam valen
 
 Documentação em [11-busca.md](11-busca.md). O que ficou de fora está listado lá, no fim.
 
-### Filtro por área na equipe
+### ~~Filtro por área na equipe~~ — feito
 
-`data-area` já está em cada card, exatamente para isso. Com 36 pessoas a grade já é longa; com filtro por Captação / MAM / Integração / Grafismo / Gestão / INEWS / JCORP fica navegável.
-
-**Duas coisas que faltavam já entraram:** os dados reais da equipe e a grafia única das áreas (a mesma área vinha escrita de até três formas, o que teria gerado 11 grupos onde há 7 — ver [05-equipe.md](05-equipe.md)). A busca também já acha pessoa por área; o que falta é o filtro na própria grade, que é outro gesto: varrer versus reduzir.
+**Saiu do roteiro.** A grade filtra por torre — ver [05-equipe.md](05-equipe.md).
 
 ### Notificações e Perfil
 

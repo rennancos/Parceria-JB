@@ -54,38 +54,41 @@
 /* Preenchido pelo JS; sem ele o chip vazio viraria uma bolinha solta. */
 .team-count:empty{ display: none; }
 
-/* ---------- Faixa de destaque ---------- */
+/* ---------- Filtro por torre ---------- */
 
-.team-featured[hidden]{ display: none; }
-
-.team-featured{
-  margin-bottom: var(--sp-7);
-  padding-bottom: var(--sp-6);
-  border-bottom: 1px solid var(--line);
+.team-filtro{
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--sp-1);
+  margin-bottom: var(--sp-6);
+}
+.team-filtro button{
+  padding: 8px 14px;
+  border: 1px solid var(--line-strong);
+  border-radius: var(--radius-pill);
+  background: var(--team-chip);
+  color: var(--ink);
+  font: inherit;
+  font-size: var(--fs-sm);
+  font-weight: 600;
+  cursor: pointer;
+}
+.team-filtro button:hover{ border-color: var(--accent); }
+.team-filtro button:focus-visible{
+  outline: 2px solid var(--accent-1);
+  outline-offset: 2px;
+}
+.team-filtro button[aria-pressed="true"]{
+  border-color: var(--accent);
+  background: var(--accent);
+  color: var(--on-accent);
+}
+.team-filtro span{
+  margin-left: 4px;
+  font-weight: 500;
 }
 
-/* A grade tem padding-top de 50px, mas a foto sobe -44px dentro do card:
-   sobram 6px reais, daí os 32px aqui. */
-.team-featured-title{
-  margin: 0 0 var(--sp-5);
-  text-align: center;
-  font-size: var(--fs-2xs);
-  font-weight: 650;
-  text-transform: uppercase;
-  letter-spacing: 0.08em;
-  color: var(--ink-soft);
-}
-
-/* Mesmo padding-top da grade normal, para a foto que sobe -44px. Centralizada
-   em vez de esticada porque os destaques são poucos. */
-.team-featured-grid{
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(240px, 280px));
-  justify-content: center;
-  gap: 64px var(--sp-5);
-  padding-top: 50px;
-}
-
+/* Dobra a classe para vencer .team-card e .team-photo-wrapper, que vêm depois. */
 .team-card.is-featured{
   border-color: var(--accent);
   box-shadow: 0 8px 24px color-mix(in srgb, var(--accent) 14%, transparent);
@@ -154,7 +157,7 @@
   padding: 5px;
   border-radius: var(--radius);
   background: var(--team-card);
-  /* Anel discreto na grade comum; o acento fica para os destaques. */
+  /* Anel discreto; o acento fica para os destaques. */
   box-shadow: 0 0 0 1px var(--line-strong);
 }
 
@@ -268,22 +271,14 @@ a.team-link:focus-visible{
 @media (max-width: 900px){
   .team-section{ margin-top: var(--sp-7); }
   .team-header{ margin-bottom: var(--sp-5); }
-  .team-featured{
-    margin-bottom: var(--sp-6);
-    padding-bottom: var(--sp-6);
-  }
-  .team-grid,
-  .team-featured-grid{
+  .team-grid{
     grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 62px var(--sp-4);
   }
-  /* auto-fit com max fixo deixaria um destaque órfão sobrando à esquerda. */
-  .team-featured-grid{ justify-content: stretch; }
 }
 
 @media (max-width: 600px){
-  .team-grid,
-  .team-featured-grid{
+  .team-grid{
     grid-template-columns: minmax(0, 1fr);
     gap: 62px;
     padding-top: 50px;
@@ -331,6 +326,7 @@ a.team-link:focus-visible{
    Ver a nota do mesmo bloco em css/pagina.css. O gap de 10px do .team-links
    soma 44 com os 34px do ícone, então os alvos encostam sem se sobrepor. */
 @media (pointer: coarse){
+  .team-filtro button{ min-height: 44px; }
   .team-link{ position: relative; }
   .team-link::after{
     content: "";
